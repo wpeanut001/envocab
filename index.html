@@ -1,1198 +1,653 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="語音單字教練" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="無螢幕語音單字教練" />
+  <meta name="referrer" content="no-referrer" />
   <title>無螢幕語音單字教練</title>
-  <!-- 內嵌 SVG App 圖示 (供加入手機主畫面使用) -->
-  <link id="app-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M136 280v-24c0-66.3 53.7-120 120-120s120 53.7 120 120v24' fill='none' stroke='%23ffffff' stroke-width='32' stroke-linecap='round'/%3E%3Crect x='104' y='256' width='56' height='112' rx='28' fill='%23ffffff'/%3E%3Crect x='352' y='256' width='56' height='112' rx='28' fill='%23ffffff'/%3E%3Ctext x='256' y='345' font-family='sans-serif' font-size='72' font-weight='900' fill='%23fde047' text-anchor='middle'%3EABC%3C/text%3E%3C/svg%3E" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234f46e5'/%3E%3Ctext x='256' y='310' font-family='sans-serif' font-size='180' font-weight='900' fill='%23ffffff' text-anchor='middle'%3E🎧%3C/text%3E%3C/svg%3E" />
+
+  <!-- 內嵌 SVG App 圖示 (藍色耳機 ABC) -->
+  <link id="app-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M136 276v-20c0-66.3 53.7-120 120-120s120 53.7 120 120v20' fill='none' stroke='%23ffffff' stroke-width='28' stroke-linecap='round'/%3E%3Crect x='112' y='252' width='48' height='96' rx='24' fill='%23ffffff'/%3E%3Crect x='352' y='252' width='48' height='96' rx='24' fill='%23ffffff'/%3E%3Ctext x='256' y='322' font-family='Arial, sans-serif' font-weight='900' font-size='56' fill='%23ffffff' text-anchor='middle'%3EABC%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M136 276v-20c0-66.3 53.7-120 120-120s120 53.7 120 120v20' fill='none' stroke='%23ffffff' stroke-width='28' stroke-linecap='round'/%3E%3Crect x='112' y='252' width='48' height='96' rx='24' fill='%23ffffff'/%3E%3Crect x='352' y='252' width='48' height='96' rx='24' fill='%23ffffff'/%3E%3Ctext x='256' y='322' font-family='Arial, sans-serif' font-weight='900' font-size='56' fill='%23ffffff' text-anchor='middle'%3EABC%3C/text%3E%3C/svg%3E" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
   <style>
     body {
       font-family: 'Inter', 'Noto Sans TC', sans-serif;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .btn-press:active {
+      transform: scale(0.97);
+    }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- 頂部導覽列 -->
-  <header class="bg-slate-800/95 backdrop-blur-md border-b border-slate-700/80 sticky top-0 z-30 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-indigo-500/30">
-        🎧
+  <header class="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-10 shadow-sm">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center shadow-sm">ABC</span>
+        <h1 class="font-extrabold text-base text-slate-800 tracking-tight">envocab</h1>
       </div>
-      <div>
-        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">無螢幕語音單字教練</h1>
-        <p id="db-status-badge" class="text-[11px] text-cyan-400 font-medium">連線 Google 試算表中...</p>
+
+      <div class="flex items-center gap-2">
+        <!-- 聲音引擎切換鈕 (解決 iOS PWA 靜音問題) -->
+        <button id="engine-toggle-btn" onclick="toggleAudioEngine()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 btn-press" title="切換發音引擎">
+          🔊 媒體音訊
+        </button>
+        <!-- 螢幕恆亮指示 -->
+        <button id="wakelock-btn" onclick="requestWakeLock()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 btn-press" title="保持螢幕恆亮">
+          ☀️ 恆亮
+        </button>
       </div>
-    </div>
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <!-- 手動一鍵同步最新單字 -->
-      <button id="btn-quick-sync" class="p-2.5 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-cyan-300 border border-slate-600 text-xs font-bold transition active:scale-95" title="同步最新單字">
-        🔄
-      </button>
-      <!-- 護眼黑屏快捷鍵 -->
-      <button id="btn-blackout" class="px-3 py-2 rounded-xl bg-slate-950 hover:bg-black text-amber-300 border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1 shadow transition active:scale-95">
-        <span>🌙</span>
-        <span>黑屏</span>
-      </button>
-      <!-- 設定按鈕 -->
-      <button id="btn-open-settings" class="p-2.5 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-slate-200 border border-slate-600 transition active:scale-95" title="設定">
-        ⚙️
-      </button>
     </div>
   </header>
 
-  <!-- 訊息提示條 (取代 alert) -->
-  <div id="toast-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-slate-800 border border-cyan-500/60 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-medium flex items-center justify-between gap-3">
-    <span id="toast-message">提示訊息</span>
-    <button onclick="hideToast()" class="text-slate-400 hover:text-white text-xs px-2 py-1 rounded-lg bg-slate-700">關閉</button>
-  </div>
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-md w-full mx-auto px-4 py-4 flex flex-col gap-4">
 
-  <!-- 主內容區塊 -->
-  <main class="flex-1 w-full max-w-xl mx-auto px-4 py-4 flex flex-col gap-3.5 pb-10">
+    <!-- 若尚未設定 CSV 網址時顯示的快速設定框 -->
+    <div id="csv-setup-box" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 shadow-sm">
+      <p class="text-sm font-bold text-amber-900 mb-1">尚未連結 Google 試算表</p>
+      <p class="text-xs text-amber-700 mb-3">請貼上已發布為 CSV 的試算表網址，儲存後即可載入單字：</p>
+      <div class="flex gap-2">
+        <input id="csv-input" type="url" placeholder="https://docs.google.com/spreadsheets/d/...output=csv" class="flex-1 text-xs px-3 py-2 rounded-xl border border-amber-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button onclick="saveCustomCsvUrl()" class="px-3 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl btn-press">儲存</button>
+      </div>
+    </div>
 
-    <!-- 1. 冊別與單元雙層選單 -->
-    <section class="bg-slate-800/80 border border-slate-700/80 rounded-3xl p-4 shadow-xl flex flex-col gap-3">
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label for="select-book" class="block text-xs font-bold text-slate-400 mb-1">📚 選擇冊別 (Book)</label>
-          <select id="select-book" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-cyan-400">
-            <option value="Book 1">Book 1</option>
-          </select>
-        </div>
-        <div>
-          <label for="select-unit" class="block text-xs font-bold text-slate-400 mb-1">🗂️ 選擇單元 (Unit)</label>
-          <select id="select-unit" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-cyan-400">
-            <option value="Unit 1">Unit 1</option>
-          </select>
-        </div>
+    <!-- 單元選擇與進度 -->
+    <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+      <div class="flex-1">
+        <label for="unit-select" class="block text-[11px] font-bold text-slate-400 uppercase mb-1">選擇練習單元</label>
+        <select id="unit-select" onchange="onUnitChange()" class="w-full text-sm font-bold text-slate-800 bg-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="ALL">載入單元中...</option>
+        </select>
       </div>
 
-      <!-- 循環、隨機與語速控制 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700/60 text-xs">
-        <label class="flex items-center gap-1.5 cursor-pointer bg-slate-900/80 px-2.5 py-1.5 rounded-xl border border-slate-700">
-          <input type="checkbox" id="chk-loop" checked class="accent-cyan-500 w-4 h-4 rounded" />
-          <span class="font-bold text-slate-200">🔁 單元循環</span>
-        </label>
+      <div class="text-right">
+        <span class="block text-[11px] font-bold text-slate-400 mb-1">目前進度</span>
+        <span id="progress-badge" class="inline-block text-sm font-black text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-xl">0 / 0</span>
+      </div>
+    </div>
 
-        <label class="flex items-center gap-1.5 cursor-pointer bg-slate-900/80 px-2.5 py-1.5 rounded-xl border border-slate-700">
-          <input type="checkbox" id="chk-shuffle" class="accent-cyan-500 w-4 h-4 rounded" />
-          <span class="font-bold text-slate-200">🔀 隨機出題</span>
-        </label>
+    <!-- 單字卡片區 -->
+    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex-1 flex flex-col items-center justify-center text-center relative min-h-[270px]">
 
-        <div class="flex items-center gap-1.5 bg-slate-900/80 px-2.5 py-1.5 rounded-xl border border-slate-700">
-          <span class="text-slate-400 font-bold">語速:</span>
-          <select id="select-rate" class="bg-transparent text-cyan-400 font-extrabold focus:outline-none">
-            <option value="0.7" class="bg-slate-900">0.7x 慢速</option>
-            <option value="0.9" selected class="bg-slate-900">0.9x 適中</option>
-            <option value="1.0" class="bg-slate-900">1.0x 正常</option>
-          </select>
+      <!-- 右上角：無螢幕盲測模式開關 -->
+      <button id="blind-toggle-btn" onclick="toggleBlindMode()" class="absolute top-4 right-4 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 btn-press">
+        👁️ 顯示單字
+      </button>
+
+      <!-- 單字圖片（若試算表有圖片網址則顯示） -->
+      <div id="word-image-wrap" class="hidden mb-4">
+        <img id="word-image" src="" alt="單字圖片" class="w-28 h-28 object-contain rounded-2xl border border-slate-100 bg-slate-50 p-1 mx-auto" onerror="this.parentElement.classList.add('hidden')" />
+      </div>
+
+      <!-- 英文單字顯示區 -->
+      <div id="word-display-area" onclick="speakCurrentWord()" class="cursor-pointer my-2">
+        <div id="word-text" class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 break-all">
+          Loading...
         </div>
-      </div>
-    </section>
-
-    <!-- 2. 訓練模式切換 Tabs -->
-    <section class="bg-slate-800/80 border border-slate-700/80 rounded-3xl p-2 shadow-xl">
-      <div class="grid grid-cols-3 gap-1.5">
-        <button data-mode="listen" class="mode-tab active py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex flex-col items-center justify-center gap-0.5 bg-indigo-600 text-white shadow-md">
-          <span>📻 純聽輸入</span>
-          <span class="text-[10px] font-normal opacity-90">秀圖→唸字→拼讀</span>
-        </button>
-        <button data-mode="recall" class="mode-tab py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:bg-slate-700/60">
-          <span>⏱️ 3秒搶答</span>
-          <span class="text-[10px] font-normal opacity-80">聽中文倒數搶答</span>
-        </button>
-        <button data-mode="voice_exam" class="mode-tab py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-extrabold transition flex flex-col items-center justify-center gap-0.5 text-slate-300 hover:bg-slate-700/60">
-          <span>🎤 語音考官</span>
-          <span class="text-[10px] font-normal opacity-80">開口拼字批改</span>
-        </button>
-      </div>
-
-      <!-- 搶答秒數微調 (僅在 3秒搶答模式顯示) -->
-      <div id="recall-settings-bar" class="hidden mt-2 pt-2 border-t border-slate-700/60 px-2 flex items-center justify-between text-xs">
-        <span class="text-slate-400 font-bold">⏳ 思考留白秒數：</span>
-        <div class="flex gap-1.5">
-          <button data-sec="2" class="sec-btn px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 font-bold border border-slate-700">2秒</button>
-          <button data-sec="3" class="sec-btn px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold border border-cyan-400">3秒</button>
-          <button data-sec="5" class="sec-btn px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 font-bold border border-slate-700">5秒</button>
+        <div id="word-masked" class="hidden text-3xl font-black tracking-widest text-indigo-400 py-2">
+          ● ● ● ● ●
         </div>
       </div>
-    </section>
 
-    <!-- 3. 核心語音教練舞台卡片 -->
-    <section class="bg-gradient-to-b from-slate-800 to-slate-800/90 border border-slate-700 rounded-3xl p-5 shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
-      <!-- 頂部狀態與不熟按鈕 -->
-      <div class="w-full flex items-center justify-between text-xs font-bold mb-3">
-        <span id="card-progress" class="px-2.5 py-1 rounded-full bg-slate-900 text-cyan-400 border border-slate-700">1 / 20</span>
-        <span id="stage-badge" class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">準備就緒</span>
-        <button id="btn-toggle-missed" class="px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 hover:text-amber-400 border border-slate-700 transition">
-          ☆ 標記不熟
-        </button>
-      </div>
-
-      <!-- 圖片展示區 (當 Image_URL 有值時先秀圖 1.2 秒) -->
-      <div id="word-image-container" class="hidden w-full max-w-[260px] h-44 mb-3 rounded-2xl overflow-hidden bg-slate-950 border border-slate-700 flex items-center justify-center shadow-inner">
-        <img id="word-image" src="" alt="單字圖片" class="w-full h-full object-contain" onerror="this.parentElement.classList.add('hidden')" />
-      </div>
+      <!-- 逐字拼讀動態高亮區 -->
+      <div id="spelling-letters" class="min-h-[28px] flex flex-wrap items-center justify-center gap-1.5 my-1"></div>
 
       <!-- 中文解釋 -->
-      <div id="card-meaning" class="text-xl sm:text-2xl font-black text-amber-300 mb-1.5 tracking-wide">
-        (n.) 球
+      <div id="meaning-text" class="text-lg font-bold text-slate-600 mt-2">
+        正在同步試算表資料...
       </div>
 
-      <!-- 英文單字與拼字拆解 -->
-      <div class="my-2 min-h-[84px] flex flex-col items-center justify-center w-full">
-        <div id="card-word" class="text-4xl sm:text-5xl font-black tracking-tight text-white transition-all">
-          ball
-        </div>
-        <div id="card-spelling" class="text-sm sm:text-base font-extrabold tracking-[0.25em] text-cyan-400 mt-2 uppercase">
-          B - A - L - L
-        </div>
+      <!-- 語音狀態提示 -->
+      <div id="status-bar" class="mt-4 text-xs font-medium text-slate-400 min-h-[18px]">
+        點擊下方按鈕開始發音練習
       </div>
+    </div>
 
-      <!-- 語音考官即時辨識字幕 -->
-      <div id="mic-transcript-box" class="hidden w-full bg-slate-950/90 border border-cyan-500/40 rounded-2xl px-3 py-2 my-2 text-xs text-cyan-300">
-        🎤 聽到：<span id="mic-transcript-text" class="font-bold text-white">等待開口...</span>
-      </div>
-
-      <!-- 英文例句 -->
-      <div id="card-sentence" class="w-full bg-slate-900/70 border border-slate-700/70 rounded-2xl px-4 py-3 text-sm sm:text-base text-slate-200 font-medium mt-2">
-        They have three balls.
-      </div>
-
-      <!-- 搶答遮罩開關 -->
-      <div id="hide-answer-bar" class="hidden mt-3 flex items-center gap-3 text-xs text-slate-400">
-        <label class="flex items-center gap-1.5 cursor-pointer">
-          <input type="checkbox" id="chk-hide-answer" checked class="accent-indigo-500 rounded" />
-          <span>測驗時先隱藏英文答案</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- 4. 超大觸控播放控制區 (上一字 / 重唸 / 播放暫停 / 下一字) -->
-    <section class="grid grid-cols-5 gap-2">
-      <button id="btn-prev" class="col-span-1 bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 rounded-2xl py-3.5 flex flex-col items-center justify-center gap-1 text-slate-200 shadow-lg transition">
-        <span class="text-lg">⏮️</span>
-        <span class="text-[11px] font-bold">上一字</span>
+    <!-- 主要發音與拼讀控制按鈕 -->
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="speakCurrentWord()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-4 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 text-base btn-press">
+        <span>🔊</span>
+        <span>念單字</span>
       </button>
 
-      <button id="btn-replay" class="col-span-1 bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 rounded-2xl py-3.5 flex flex-col items-center justify-center gap-1 text-slate-200 shadow-lg transition">
-        <span class="text-lg">🔄</span>
-        <span class="text-[11px] font-bold">重唸</span>
+      <button onclick="spellCurrentWord()" class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-4 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 text-base btn-press">
+        <span>🔤</span>
+        <span>逐字拼讀</span>
       </button>
+    </div>
 
-      <button id="btn-play-pause" class="col-span-2 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 active:scale-95 rounded-2xl py-3.5 flex flex-col items-center justify-center gap-0.5 text-white shadow-xl shadow-indigo-600/30 transition">
-        <span id="play-icon" class="text-2xl">▶️</span>
-        <span id="play-label" class="text-xs sm:text-sm font-black tracking-wide">開始播放</span>
-      </button>
+    <!-- 語音拼字／跟讀測驗按鈕 -->
+    <button id="mic-btn" onclick="startSpeechCheck()" class="w-full bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 font-extrabold py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 text-sm btn-press">
+      <span>🎤</span>
+      <span id="mic-btn-text">開口念單字 / 拼字測驗</span>
+    </button>
 
-      <button id="btn-next" class="col-span-1 bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 rounded-2xl py-3.5 flex flex-col items-center justify-center gap-1 text-slate-200 shadow-lg transition">
-        <span class="text-lg">⏭️</span>
-        <span class="text-[11px] font-bold">下一字</span>
+    <!-- 上一個 / 下一個切換 -->
+    <div class="grid grid-cols-2 gap-3 pb-2">
+      <button onclick="prevWord()" class="bg-slate-200/80 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-2xl text-sm btn-press">
+        ⬅️ 上一個
       </button>
-    </section>
-
-    <!-- 5. 本單元單字一覽表 -->
-    <section class="bg-slate-800/60 border border-slate-700/70 rounded-3xl overflow-hidden">
-      <button id="btn-toggle-list" class="w-full px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
-        <span>📋 本單元單字清單 (<span id="list-count">0</span> 字)</span>
-        <span id="list-arrow">▼ 展開</span>
+      <button onclick="nextWord()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3.5 rounded-2xl text-sm btn-press">
+        下一個 ➡️
       </button>
-      <div id="word-list-panel" class="hidden max-h-72 overflow-y-auto divide-y divide-slate-700/60 border-t border-slate-700/60"></div>
-    </section>
+    </div>
 
   </main>
 
-  <!-- 全黑護眼遮罩 (OLED Pitch Black Mode) -->
-  <div id="blackout-overlay" class="hidden fixed inset-0 z-50 bg-black flex flex-col items-center justify-center p-6 text-center cursor-pointer">
-    <div class="max-w-xs space-y-4 opacity-35 pointer-events-none">
-      <div class="text-3xl">🌙</div>
-      <p class="text-neutral-400 text-sm font-bold">無螢幕專注模式進行中</p>
-      <p id="blackout-status" class="text-neutral-500 text-xs">準備就緒</p>
-      <p class="text-neutral-600 text-[11px] pt-6">雙擊螢幕任何位置即可解除黑屏</p>
-    </div>
-  </div>
-
-  <!-- 資料庫設定 Modal -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-800 border border-slate-700 rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
-        <h2 class="text-base font-black text-white flex items-center gap-2">⚙️ Google 試算表資料庫設定</h2>
-        <button id="btn-close-settings" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
-      </div>
-
-      <div class="space-y-2">
-        <label class="block text-xs font-bold text-cyan-400">已綁定的 Google 試算表 CSV 網址：</label>
-        <input id="input-sheet-url" type="url" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
-        <button id="btn-sync-sheet" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow transition">
-          ☁️ 立即重新同步試算表資料
-        </button>
-      </div>
-
-      <div class="border-t border-slate-700 pt-3 flex items-center justify-between gap-2">
-        <button id="btn-reset-url" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-950 text-slate-400 hover:text-white border border-slate-700 text-xs font-bold transition">
-          恢復預設試算表網址
-        </button>
-        <button id="btn-clear-missed" class="px-3 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-800/60 text-xs font-bold transition">
-          清空不熟單字 (<span id="missed-count-modal">0</span>)
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
     // =========================================================================
-    // 1. 預設綁定的 Google 試算表 CSV 網址與離線備援資料
+    // 👇 請在下方引號內貼上你的 Google 試算表 CSV 網址
     // =========================================================================
-    const DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR9LpoSgKLwBT96Lhw-jHMm7dgNvtHAYNVm9BLbbTrjxdrFEgwyGvtIBBbIKcE_Jn4jaEXgS-KpbnYZ/pub?output=csv";
-
-    const FALLBACK_DATA = [
-      { Book: "Book 1", Unit: "Unit 1", Word: "ball", Meaning: "(n.) 球", Sentence: "They have three balls.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "go", Meaning: "(v.) 去", Sentence: "I go with my mom.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "jump", Meaning: "(v.) 跳", Sentence: "The dog is jumping.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "play", Meaning: "(v.) 玩", Sentence: "They play a game.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "read", Meaning: "(v.) 閱讀", Sentence: "We read our books.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "see", Meaning: "(v.) 看見", Sentence: "I see a boy.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "ship", Meaning: "(n.) 船；輪船", Sentence: "The ship is white.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "sleep", Meaning: "(v.) 睡覺", Sentence: "The boy is sleeping.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "toy", Meaning: "(n.) 玩具", Sentence: "He plays with his toys.", Image_URL: "" },
-      { Book: "Book 1", Unit: "Unit 1", Word: "want", Meaning: "(v.) 想要", Sentence: "He wants the cookies.", Image_URL: "" }
-    ];
-
-    // 動態註冊 PWA Web Manifest (支援安裝到桌面與全螢幕體驗)
-    (function registerDynamicManifest() {
-      try {
-        const iconUrl = document.getElementById("app-icon-link").href;
-        const manifest = {
-          name: "無螢幕語音單字教練",
-          short_name: "語音單字教練",
-          start_url: window.location.href,
-          display: "standalone",
-          background_color: "#0f172a",
-          theme_color: "#0f172a",
-          icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const link = document.createElement("link");
-        link.rel = "manifest";
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (e) {}
-    })();
-
+    const DEFAULT_CSV_URL = "在這裡貼上你的試算表CSV網址";
     // =========================================================================
-    // 2. 狀態管理變數
-    // =========================================================================
-    const STORAGE_KEYS = {
-      CACHED_WORDS: "vvt_cached_words_v2",
-      SHEET_URL: "vvt_sheet_csv_url_v2",
-      MISSED_WORDS: "vvt_missed_words_v2"
-    };
 
     let allWords = [];
-    let activeQueue = [];
+    let filteredWords = [];
     let currentIndex = 0;
-    let isPlaying = false;
-    let currentMode = "listen"; // 'listen' | 'recall' | 'voice_exam'
-    let recallSeconds = 3;
-    let speechRate = 0.9;
-    let missedSet = new Set();
-    let runSessionId = 0;
-    let wakeLock = null;
-    let activeRecognition = null;
+    let isBlindMode = false;
+    let audioUnlocked = false;
+    let spellTimers = [];
 
-    // =========================================================================
-    // 3. Web Audio API 合成音效 (滴答倒數聲、麥克風叮聲、答對音效)
-    // =========================================================================
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
+    // 偵測是否為 iOS 裝置或從主畫面開啟的 PWA，預設啟用「媒體音訊引擎」(走 YouTube 同通道)
+    const isStandalonePWA = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let useMediaAudio = isIOS || isStandalonePWA;
+
+    // 共用 HTML5 Audio 物件（走媒體音量通道，解決 iOS PWA 靜音問題）
+    const sharedAudio = new Audio();
+    sharedAudio.referrerPolicy = "no-referrer";
+
+    // 1. iOS 首次觸控強制解鎖所有音訊通道
+    function unlockAllAudio() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+
+      // 解鎖 HTML5 Audio
+      sharedAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+      sharedAudio.play().catch(() => {});
+
+      // 解鎖 Web Speech API
+      if ('speechSynthesis' in window) {
+        try {
+          const silent = new SpeechSynthesisUtterance("");
+          silent.volume = 0;
+          window.speechSynthesis.speak(silent);
+        } catch (e) {}
       }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      return audioCtx;
     }
+    document.addEventListener('touchstart', unlockAllAudio, { once: true });
+    document.addEventListener('click', unlockAllAudio, { once: true });
 
-    function playTickSound(isFinal = false) {
-      try {
-        const ctx = getAudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(isFinal ? 880 : 620, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.09);
-      } catch (e) {}
-    }
-
-    function playMicReadySound() {
-      try {
-        const ctx = getAudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(1046.5, ctx.currentTime);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.26);
-      } catch (e) {}
-    }
-
-    function playSuccessChime() {
-      try {
-        const ctx = getAudioCtx();
-        const now = ctx.currentTime;
-        [587.33, 880].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + i * 0.12);
-          gain.gain.setValueAtTime(0.16, now + i * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.12);
-          osc.stop(now + i * 0.12 + 0.36);
-        });
-      } catch (e) {}
-    }
-
-    function playRetryTone() {
-      try {
-        const ctx = getAudioCtx();
-        const now = ctx.currentTime;
-        [392, 330].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + i * 0.15);
-          gain.gain.setValueAtTime(0.12, now + i * 0.15);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.15 + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.15);
-          osc.stop(now + i * 0.15 + 0.26);
-        });
-      } catch (e) {}
-    }
-
-    // =========================================================================
-    // 4. 語音朗讀與拆字母拼讀引擎
-    // =========================================================================
-    function stopSpeechAndMic() {
-      window.speechSynthesis.cancel();
-      if (activeRecognition) {
-        try { activeRecognition.abort(); } catch (e) {}
-        activeRecognition = null;
+    // 更新引擎按鈕顯示
+    function updateEngineButtonUI() {
+      const btn = document.getElementById('engine-toggle-btn');
+      if (useMediaAudio) {
+        btn.textContent = "🔊 媒體音訊";
+        btn.className = "text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 btn-press";
+      } else {
+        btn.textContent = "🗣️ 系統語音";
+        btn.className = "text-xs font-bold px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 btn-press";
       }
     }
 
-    function formatChinesePrompt(meaning) {
-      const posMap = {
-        "n.": "名詞", "v.": "動詞", "adj.": "形容詞", "adv.": "副詞",
-        "prep.": "介系詞", "conj.": "連接詞", "det.": "限定詞",
-        "pron.": "代名詞", "modal v.": "助動詞"
-      };
-      const text = meaning.trim();
-      const match = text.match(/^\(([^)]+)\)\s*(.+)$/);
-      if (match) {
-        const pos = posMap[match[1].toLowerCase()] || "";
-        const def = match[2].replace(/；/g, "，");
-        return pos ? `${def}，${pos}` : def;
-      }
-      return text;
+    function toggleAudioEngine() {
+      unlockAllAudio();
+      useMediaAudio = !useMediaAudio;
+      updateEngineButtonUI();
+      setStatus(useMediaAudio ? "已切換為「媒體音訊」(與 YouTube 同通道)" : "已切換為「系統內建語音」");
+      speakCurrentWord();
     }
 
-    function speakText(text, lang = "en-US", rateMultiplier = 1.0, sessionId = runSessionId) {
+    // 停止目前所有發音與計時器
+    function stopAllSpeech() {
+      spellTimers.forEach(t => clearTimeout(t));
+      spellTimers = [];
+      try {
+        sharedAudio.pause();
+        sharedAudio.currentTime = 0;
+      } catch (e) {}
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    // 核心發音函式：支援「媒體音訊通道」與「系統語音」雙引擎備援
+    function speakText(text, rate = 0.95) {
       return new Promise((resolve) => {
-        if (sessionId !== runSessionId || !isPlaying) {
-          resolve(false);
-          return;
-        }
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = lang;
-        utter.rate = lang === "zh-TW" ? Math.min(1.05, speechRate + 0.1) : speechRate * rateMultiplier;
+        if (!text) return resolve();
+        unlockAllAudio();
 
-        const voices = window.speechSynthesis.getVoices();
-        if (voices.length > 0) {
-          const preferred = voices.find(v => v.lang.replace("_", "-").toLowerCase().includes(lang.toLowerCase()));
-          if (preferred) utter.voice = preferred;
-        }
+        if (useMediaAudio) {
+          // 方案 A：透過 HTML5 Audio 播放（走 iOS 媒體音量通道，保證有聲）
+          const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(text)}`;
+          sharedAudio.src = ttsUrl;
+          sharedAudio.playbackRate = rate;
 
-        let finished = false;
-        const done = () => {
-          if (!finished) {
+          let finished = false;
+          const done = () => {
+            if (finished) return;
             finished = true;
-            resolve(sessionId === runSessionId && isPlaying);
-          }
-        };
+            resolve();
+          };
 
-        utter.onend = done;
-        utter.onerror = done;
-        const estimatedMs = Math.max(2200, text.length * 165 + 1500);
-        setTimeout(done, estimatedMs);
+          sharedAudio.onended = done;
+          sharedAudio.onerror = () => {
+            // 若無網路或載入失敗，自動降級改用系統內建語音
+            speakWithWebSpeech(text, rate).then(done);
+          };
 
-        window.speechSynthesis.speak(utter);
+          sharedAudio.play().catch(() => {
+            speakWithWebSpeech(text, rate).then(done);
+          });
+        } else {
+          // 方案 B：使用 iOS / 瀏覽器內建語音（加入 60ms 延遲避開 iOS cancel bug）
+          speakWithWebSpeech(text, rate).then(resolve);
+        }
       });
     }
 
-    async function spellWordOutLoud(word, sessionId) {
-      const chars = word.trim().split("");
-      for (let i = 0; i < chars.length; i++) {
-        if (sessionId !== runSessionId || !isPlaying) return false;
-        const ch = chars[i];
-        if (ch === " ") {
-          await sleep(350, sessionId);
-          continue;
-        }
-        if (/[a-zA-Z]/.test(ch)) {
-          await speakText(ch.toLowerCase(), "en-US", 0.95, sessionId);
-          await sleep(160, sessionId);
-        }
-      }
-      return sessionId === runSessionId && isPlaying;
-    }
-
-    function sleep(ms, sessionId) {
+    function speakWithWebSpeech(text, rate = 0.95) {
       return new Promise((resolve) => {
-        setTimeout(() => {
-          resolve(sessionId === runSessionId && isPlaying);
-        }, ms);
-      });
-    }
-
-    // =========================================================================
-    // 5. 語音辨識考官 (Web Speech Recognition)
-    // =========================================================================
-    function listenForChildAnswer(targetWord, sessionId) {
-      return new Promise((resolve) => {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        const transcriptBox = document.getElementById("mic-transcript-box");
-        const transcriptText = document.getElementById("mic-transcript-text");
-
-        if (!SpeechRecognition) {
-          transcriptBox.classList.remove("hidden");
-          transcriptText.textContent = "此瀏覽器不支援語音辨識，自動切換為3秒計時";
-          sleep(3000, sessionId).then(() => resolve({ supported: false, matched: false }));
-          return;
+        if (!('speechSynthesis' in window)) {
+          setStatus("此瀏覽器不支援系統語音，請切換回「媒體音訊」");
+          return resolve();
         }
-
-        transcriptBox.classList.remove("hidden");
-        transcriptText.textContent = "正在聆聽中，請說出單字或拼出字母...";
-        playMicReadySound();
-
-        const recognition = new SpeechRecognition();
-        activeRecognition = recognition;
-        recognition.lang = "en-US";
-        recognition.interimResults = true;
-        recognition.maxAlternatives = 3;
-
-        let resolved = false;
-        const cleanTarget = targetWord.toLowerCase().replace(/[^a-z]/g, "");
-
-        const finish = (result) => {
-          if (!resolved) {
-            resolved = true;
-            activeRecognition = null;
-            try { recognition.stop(); } catch (e) {}
-            resolve(result);
-          }
-        };
-
-        recognition.onresult = (event) => {
-          if (sessionId !== runSessionId || !isPlaying) {
-            finish({ supported: true, matched: false, aborted: true });
-            return;
-          }
-          let latestTranscript = "";
-          let matched = false;
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            for (let alt = 0; alt < event.results[i].length; alt++) {
-              const raw = event.results[i][alt].transcript;
-              latestTranscript = raw;
-              const normalized = raw.toLowerCase().replace(/[^a-z]/g, "");
-              if (normalized === cleanTarget || normalized.includes(cleanTarget)) {
-                matched = true;
-              }
-            }
-          }
-          transcriptText.textContent = latestTranscript || "聆聽中...";
-          if (matched) finish({ supported: true, matched: true, transcript: latestTranscript });
-        };
-
-        recognition.onerror = () => finish({ supported: true, matched: false });
-        recognition.onend = () => finish({ supported: true, matched: false });
-        setTimeout(() => finish({ supported: true, matched: false, timeout: true }), 6000);
 
         try {
-          recognition.start();
-        } catch (e) {
-          finish({ supported: false, matched: false });
-        }
+          window.speechSynthesis.cancel();
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+        } catch (e) {}
+
+        setTimeout(() => {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          utter.rate = rate;
+          utter.volume = 1.0;
+
+          const voices = window.speechSynthesis.getVoices();
+          const enVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Samantha') || v.name.includes('Ava') || v.name.includes('Google')))
+                       || voices.find(v => v.lang.startsWith('en-US'))
+                       || voices.find(v => v.lang.startsWith('en'));
+          if (enVoice) utter.voice = enVoice;
+
+          let finished = false;
+          const done = () => {
+            if (finished) return;
+            finished = true;
+            resolve();
+          };
+
+          utter.onend = done;
+          utter.onerror = done;
+          // 安全超時保護
+          setTimeout(done, Math.max(1500, text.length * 250));
+
+          window.speechSynthesis.speak(utter);
+        }, 60);
       });
     }
 
-    // =========================================================================
-    // 6. 核心訓練流程引擎 (先秀圖 -> 唸單字 -> 拼字母 -> 唸例句)
-    // =========================================================================
-    async function runTrainingLoop() {
-      const sessionId = ++runSessionId;
-      await requestWakeLock();
-      updatePlayButtonUI(true);
-
-      while (isPlaying && sessionId === runSessionId && activeQueue.length > 0) {
-        const item = activeQueue[currentIndex];
-        renderCurrentCard(item, true);
-        updateMediaSession(item);
-
-        // 步驟 0：若有圖片網址，先秀圖 1.2 秒建立視覺印象再唸出來
-        if (item.Image_URL && item.Image_URL.trim() !== "") {
-          setStageBadge("🖼️ 先看圖片建立印象...");
-          if (!(await sleep(1200, sessionId))) break;
-        }
-
-        if (currentMode === "listen") {
-          // --- 模式 1：純聽輸入 (唸單字 -> 拆字母拼讀 -> 再唸單字 -> 中文解釋 -> 唸例句) ---
-          revealCardAnswer(item);
-          setStageBadge("🔊 唸出單字");
-          if (!(await speakText(item.Word, "en-US", 0.9, sessionId))) break;
-          await sleep(250, sessionId);
-
-          setStageBadge("🔤 拆字母拼讀");
-          if (!(await spellWordOutLoud(item.Word, sessionId))) break;
-          await sleep(250, sessionId);
-          if (!(await speakText(item.Word, "en-US", 1.0, sessionId))) break;
-          await sleep(300, sessionId);
-
-          setStageBadge("🇨🇳 中文解釋");
-          if (!(await speakText(formatChinesePrompt(item.Meaning), "zh-TW", 1.0, sessionId))) break;
-          await sleep(300, sessionId);
-
-          setStageBadge("📖 唸出例句");
-          if (!(await speakText(item.Sentence, "en-US", 0.95, sessionId))) break;
-          await sleep(1100, sessionId);
-
-        } else if (currentMode === "recall") {
-          // --- 模式 2：黃金 3 秒搶答 ---
-          setStageBadge("🇨🇳 聽中文想英文");
-          const zhPrompt = `${formatChinesePrompt(item.Meaning)}。英文怎麼說？怎麼拼？`;
-          if (!(await speakText(zhPrompt, "zh-TW", 1.0, sessionId))) break;
-
-          for (let sec = recallSeconds; sec >= 1; sec--) {
-            if (sessionId !== runSessionId || !isPlaying) break;
-            setStageBadge(`⏳ 倒數搶答 ${sec} 秒...`);
-            playTickSound(sec === 1);
-            if (!(await sleep(1000, sessionId))) break;
-          }
-          if (sessionId !== runSessionId || !isPlaying) break;
-
-          revealCardAnswer(item);
-          setStageBadge("🔊 公布答案與拼讀");
-          if (!(await speakText(item.Word, "en-US", 0.9, sessionId))) break;
-          await sleep(250, sessionId);
-          if (!(await spellWordOutLoud(item.Word, sessionId))) break;
-          await sleep(250, sessionId);
-          if (!(await speakText(item.Word, "en-US", 1.0, sessionId))) break;
-          await sleep(350, sessionId);
-
-          setStageBadge("📖 唸出例句");
-          if (!(await speakText(item.Sentence, "en-US", 0.95, sessionId))) break;
-          await sleep(1100, sessionId);
-
-        } else if (currentMode === "voice_exam") {
-          // --- 模式 3：語音考官 ---
-          setStageBadge("🎤 語音考官出題中");
-          const zhPrompt = `請說出並拼出：${formatChinesePrompt(item.Meaning)}`;
-          if (!(await speakText(zhPrompt, "zh-TW", 1.0, sessionId))) break;
-
-          let passed = false;
-          for (let attempt = 1; attempt <= 2; attempt++) {
-            if (sessionId !== runSessionId || !isPlaying) break;
-            setStageBadge(`🎤 第 ${attempt} 次作答，請開口...`);
-            const res = await listenForChildAnswer(item.Word, sessionId);
-            if (res.aborted || sessionId !== runSessionId || !isPlaying) break;
-            if (!res.supported) { passed = true; break; }
-
-            if (res.matched) {
-              passed = true;
-              playSuccessChime();
-              setStageBadge("🎉 答對了！");
-              revealCardAnswer(item);
-              await speakText("Great job!", "en-US", 1.05, sessionId);
-              break;
-            } else if (attempt === 1) {
-              playRetryTone();
-              setStageBadge("💪 差一點點，再試一次！");
-              await speakText("再試一次喔！", "zh-TW", 1.0, sessionId);
-            }
-          }
-
-          if (sessionId !== runSessionId || !isPlaying) break;
-
-          if (!passed) {
-            playRetryTone();
-            setStageBadge("📝 已加入不熟單字本");
-            markWordAsMissed(item, true);
-            revealCardAnswer(item);
-            await speakText("沒關係，我們一起唸一遍。", "zh-TW", 1.0, sessionId);
-          }
-
-          if (!(await speakText(item.Word, "en-US", 0.9, sessionId))) break;
-          await sleep(200, sessionId);
-          if (!(await spellWordOutLoud(item.Word, sessionId))) break;
-          await sleep(250, sessionId);
-          if (!(await speakText(item.Sentence, "en-US", 0.95, sessionId))) break;
-          await sleep(1000, sessionId);
-        }
-
-        if (sessionId !== runSessionId || !isPlaying) break;
-
-        // 單元內前進或循環
-        const isLoop = document.getElementById("chk-loop").checked;
-        if (currentIndex + 1 < activeQueue.length) {
-          currentIndex++;
-        } else if (isLoop) {
-          currentIndex = 0;
-          if (document.getElementById("chk-shuffle").checked) shuffleArray(activeQueue);
-        } else {
-          isPlaying = false;
-          setStageBadge("✅ 本單元完成！");
-          playSuccessChime();
-          updatePlayButtonUI(false);
-          releaseWakeLock();
-          break;
-        }
-      }
+    // 念出目前單字
+    async function speakCurrentWord() {
+      const item = filteredWords[currentIndex];
+      if (!item) return;
+      stopAllSpeech();
+      document.getElementById('spelling-letters').innerHTML = '';
+      setStatus(`🔊 正在朗讀：${isBlindMode ? '***' : item.word}`);
+      await speakText(item.word, 0.95);
+      setStatus("點擊單字或下方按鈕可再次聆聽");
     }
 
-    function startPlayback() {
-      if (activeQueue.length === 0) {
-        showToast("目前單元沒有單字可播放");
+    // 逐字拼讀目前單字 (例如 a - p - p - l - e -> apple)
+    async function spellCurrentWord() {
+      const item = filteredWords[currentIndex];
+      if (!item) return;
+      stopAllSpeech();
+
+      const cleanLetters = item.word.replace(/[^a-zA-Z]/g, '').split('');
+      const container = document.getElementById('spelling-letters');
+      container.innerHTML = '';
+
+      if (cleanLetters.length === 0) {
+        return speakCurrentWord();
+      }
+
+      setStatus("🔤 正在逐字拼讀...");
+
+      // 建立字母徽章
+      cleanLetters.forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.id = `letter-pill-${idx}`;
+        span.textContent = isBlindMode ? '?' : ch.toUpperCase();
+        span.className = "w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-extrabold text-sm flex items-center justify-center transition-all";
+        container.appendChild(span);
+      });
+
+      for (let i = 0; i < cleanLetters.length; i++) {
+        const pill = document.getElementById(`letter-pill-${i}`);
+        if (pill) {
+          pill.className = "w-8 h-8 rounded-lg bg-sky-500 text-white font-black text-base flex items-center justify-center scale-110 shadow-sm transition-all";
+        }
+        await speakText(cleanLetters[i].toLowerCase(), 1.0);
+        if (pill) {
+          pill.className = "w-7 h-7 rounded-lg bg-sky-100 text-sky-700 font-extrabold text-sm flex items-center justify-center transition-all";
+        }
+        await new Promise(r => {
+          const t = setTimeout(r, 120);
+          spellTimers.push(t);
+        });
+      }
+
+      // 拼讀完後再完整念一次單字
+      await new Promise(r => {
+        const t = setTimeout(r, 200);
+        spellTimers.push(t);
+      });
+      await speakText(item.word, 0.95);
+      setStatus("逐字拼讀完成");
+    }
+
+    // 語音跟讀 / 拼字辨識測驗
+    function startSpeechCheck() {
+      const item = filteredWords[currentIndex];
+      if (!item) return;
+      unlockAllAudio();
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        setStatus("⚠️ iPhone 主畫面模式不支援麥克風辨識，請用 Safari 瀏覽器開啟網址使用此功能");
         return;
       }
-      getAudioCtx();
-      isPlaying = true;
-      runTrainingLoop();
-    }
 
-    function pausePlayback() {
-      isPlaying = false;
-      runSessionId++;
-      stopSpeechAndMic();
-      updatePlayButtonUI(false);
-      setStageBadge("⏸️ 已暫停");
-      releaseWakeLock();
-    }
+      stopAllSpeech();
+      const recognition = new SpeechRec();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 3;
 
-    function replayCurrentWord() {
-      pausePlayback();
-      isPlaying = true;
-      runTrainingLoop();
-    }
+      const micBtn = document.getElementById('mic-btn');
+      const micText = document.getElementById('mic-btn-text');
+      micBtn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-700');
+      micText.textContent = "正在聆聽中... 請念出單字或字母";
+      setStatus("🎤 請對著手機麥克風說話...");
 
-    function skipToPrevWord() {
-      if (activeQueue.length === 0) return;
-      currentIndex = (currentIndex - 1 + activeQueue.length) % activeQueue.length;
-      if (isPlaying) replayCurrentWord();
-      else renderCurrentCard(activeQueue[currentIndex], false);
-    }
+      recognition.onresult = (event) => {
+        const transcripts = Array.from(event.results[0]).map(r => r.transcript.trim().toLowerCase());
+        const target = item.word.trim().toLowerCase();
+        const targetNoSpace = target.replace(/[^a-z]/g, '');
 
-    function skipToNextWord() {
-      if (activeQueue.length === 0) return;
-      currentIndex = (currentIndex + 1) % activeQueue.length;
-      if (isPlaying) replayCurrentWord();
-      else renderCurrentCard(activeQueue[currentIndex], false);
-    }
+        const matched = transcripts.some(t => {
+          const cleaned = t.replace(/[^a-z]/g, '');
+          return t === target || cleaned === targetNoSpace;
+        });
 
-    // =========================================================================
-    // 7. 卡片渲染與 UI 更新
-    // =========================================================================
-    function formatSpellingDisplay(word) {
-      return word.trim().split(" ").map(part => part.split("").join(" - ")).join("   ");
-    }
-
-    function renderCurrentCard(item, hideIfEnabled = false) {
-      if (!item) return;
-      document.getElementById("card-progress").textContent = `${currentIndex + 1} / ${activeQueue.length}`;
-      document.getElementById("card-meaning").textContent = item.Meaning;
-      document.getElementById("card-sentence").textContent = item.Sentence;
-
-      const imgContainer = document.getElementById("word-image-container");
-      const imgEl = document.getElementById("word-image");
-      if (item.Image_URL && item.Image_URL.trim() !== "") {
-        imgEl.src = item.Image_URL.trim();
-        imgContainer.classList.remove("hidden");
-      } else {
-        imgContainer.classList.add("hidden");
-        imgEl.src = "";
-      }
-
-      const shouldHide = hideIfEnabled &&
-        document.getElementById("chk-hide-answer").checked &&
-        (currentMode === "recall" || currentMode === "voice_exam");
-
-      const wordEl = document.getElementById("card-word");
-      const spellEl = document.getElementById("card-spelling");
-
-      if (shouldHide) {
-        wordEl.textContent = "？？？";
-        wordEl.classList.add("text-slate-500");
-        spellEl.textContent = "請先說出單字與拼法";
-        spellEl.classList.replace("text-cyan-400", "text-slate-500");
-      } else {
-        revealCardAnswer(item);
-      }
-
-      if (currentMode !== "voice_exam") {
-        document.getElementById("mic-transcript-box").classList.add("hidden");
-      }
-
-      updateMissedButtonUI(item);
-      highlightActiveListItem();
-    }
-
-    function revealCardAnswer(item) {
-      const wordEl = document.getElementById("card-word");
-      const spellEl = document.getElementById("card-spelling");
-      wordEl.textContent = item.Word;
-      wordEl.classList.remove("text-slate-500");
-      spellEl.textContent = formatSpellingDisplay(item.Word);
-      spellEl.classList.replace("text-slate-500", "text-cyan-400");
-    }
-
-    function setStageBadge(text) {
-      document.getElementById("stage-badge").textContent = text;
-      document.getElementById("blackout-status").textContent = text;
-    }
-
-    function updatePlayButtonUI(playing) {
-      const icon = document.getElementById("play-icon");
-      const label = document.getElementById("play-label");
-      const btn = document.getElementById("btn-play-pause");
-      if (playing) {
-        icon.textContent = "⏸️";
-        label.textContent = "暫停";
-        btn.classList.remove("from-indigo-600", "to-cyan-600");
-        btn.classList.add("from-amber-600", "to-orange-600");
-      } else {
-        icon.textContent = "▶️";
-        label.textContent = "開始播放";
-        btn.classList.remove("from-amber-600", "to-orange-600");
-        btn.classList.add("from-indigo-600", "to-cyan-600");
-      }
-    }
-
-    // =========================================================================
-    // 8. 不熟單字本管理
-    // =========================================================================
-    function getWordKey(item) {
-      return `${item.Book}::${item.Unit}::${item.Word}`;
-    }
-
-    function loadMissedWords() {
-      try {
-        missedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.MISSED_WORDS) || "[]"));
-      } catch (e) {
-        missedSet = new Set();
-      }
-      updateMissedCounterUI();
-    }
-
-    function saveMissedWords() {
-      localStorage.setItem(STORAGE_KEYS.MISSED_WORDS, JSON.stringify([...missedSet]));
-      updateMissedCounterUI();
-    }
-
-    function markWordAsMissed(item, forceAdd = false) {
-      const key = getWordKey(item);
-      if (forceAdd) missedSet.add(key);
-      else if (missedSet.has(key)) missedSet.delete(key);
-      else missedSet.add(key);
-      saveMissedWords();
-      updateMissedButtonUI(item);
-    }
-
-    function updateMissedButtonUI(item) {
-      const btn = document.getElementById("btn-toggle-missed");
-      if (!item) return;
-      if (missedSet.has(getWordKey(item))) {
-        btn.textContent = "⭐ 已標記不熟";
-        btn.classList.add("text-amber-400", "border-amber-500/50");
-      } else {
-        btn.textContent = "☆ 標記不熟";
-        btn.classList.remove("text-amber-400", "border-amber-500/50");
-      }
-    }
-
-    function updateMissedCounterUI() {
-      document.getElementById("missed-count-modal").textContent = missedSet.size;
-    }
-
-    // =========================================================================
-    // 9. 冊別單元選單 & RFC-4180 CSV 解析器
-    // =========================================================================
-    function populateBookAndUnitDropdowns() {
-      const bookSelect = document.getElementById("select-book");
-      const prevBook = bookSelect.value;
-      const books = [...new Set(allWords.map(w => w.Book))];
-      bookSelect.innerHTML = books.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
-      if (books.includes(prevBook)) bookSelect.value = prevBook;
-      populateUnitDropdown();
-    }
-
-    function populateUnitDropdown() {
-      const selectedBook = document.getElementById("select-book").value;
-      const unitSelect = document.getElementById("select-unit");
-      const prevUnit = unitSelect.value;
-
-      const units = [...new Set(allWords.filter(w => w.Book === selectedBook).map(w => w.Unit))];
-      let optionsHtml = units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
-      if (missedSet.size > 0) {
-        optionsHtml += `<option value="__MISSED__">⭐ 不熟單字特訓 (${missedSet.size}字)</option>`;
-      }
-
-      unitSelect.innerHTML = optionsHtml;
-      if ([...unitSelect.options].some(o => o.value === prevUnit)) unitSelect.value = prevUnit;
-      buildActiveQueue();
-    }
-
-    function buildActiveQueue() {
-      if (isPlaying) pausePlayback();
-      const selectedBook = document.getElementById("select-book").value;
-      const selectedUnit = document.getElementById("select-unit").value;
-
-      if (selectedUnit === "__MISSED__") {
-        activeQueue = allWords.filter(w => missedSet.has(getWordKey(w)));
-      } else {
-        activeQueue = allWords.filter(w => w.Book === selectedBook && w.Unit === selectedUnit);
-      }
-
-      if (document.getElementById("chk-shuffle").checked) shuffleArray(activeQueue);
-      currentIndex = 0;
-      renderWordListPanel();
-      if (activeQueue.length > 0) {
-        renderCurrentCard(activeQueue[0], false);
-        setStageBadge("準備就緒");
-      }
-    }
-
-    function renderWordListPanel() {
-      const panel = document.getElementById("word-list-panel");
-      document.getElementById("list-count").textContent = activeQueue.length;
-      panel.innerHTML = activeQueue.map((item, idx) => `
-        <button onclick="jumpToWord(${idx})" data-idx="${idx}" class="word-list-row w-full px-4 py-2.5 text-left flex items-center justify-between hover:bg-slate-700/60 transition text-xs sm:text-sm">
-          <div class="flex items-center gap-2">
-            ${item.Image_URL ? '<span>🖼️</span>' : ''}
-            <span class="font-extrabold text-white">${escapeHtml(item.Word)}</span>
-            <span class="text-slate-400">${escapeHtml(item.Meaning)}</span>
-          </div>
-          <span class="text-[11px] text-cyan-400 font-bold">播放 ▶</span>
-        </button>
-      `).join("");
-      highlightActiveListItem();
-    }
-
-    function highlightActiveListItem() {
-      document.querySelectorAll(".word-list-row").forEach((el, idx) => {
-        el.classList.toggle("bg-indigo-950/60", idx === currentIndex);
-      });
-    }
-
-    window.jumpToWord = function(idx) {
-      currentIndex = idx;
-      if (isPlaying) replayCurrentWord();
-      else renderCurrentCard(activeQueue[currentIndex], false);
-    };
-
-    function parseCSV(csvText) {
-      const rows = [];
-      let currentRow = [];
-      let currentVal = "";
-      let inQuotes = false;
-      const text = csvText.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
-
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-        if (inQuotes) {
-          if (ch === '"' && next === '"') { currentVal += '"'; i++; }
-          else if (ch === '"') { inQuotes = false; }
-          else { currentVal += ch; }
+        if (matched) {
+          setStatus(`🎉 答對了！你念出了「${item.word}」`);
+          speakText("Great job!", 1.05);
         } else {
-          if (ch === '"') { inQuotes = true; }
-          else if (ch === ",") { currentRow.push(currentVal.trim()); currentVal = ""; }
-          else if (ch === "\n") {
-            currentRow.push(currentVal.trim());
-            if (currentRow.some(cell => cell !== "")) rows.push(currentRow);
-            currentRow = [];
-            currentVal = "";
-          } else { currentVal += ch; }
+          setStatus(`❌ 聽到的是「${transcripts[0]}」，正確是「${item.word}」，再試一次！`);
         }
-      }
-      if (currentVal !== "" || currentRow.length > 0) {
-        currentRow.push(currentVal.trim());
-        if (currentRow.some(cell => cell !== "")) rows.push(currentRow);
-      }
+      };
 
-      if (rows.length < 2) return [];
-      const headers = rows[0].map(h => h.toLowerCase());
-      const idxBook = headers.indexOf("book");
-      const idxUnit = headers.indexOf("unit");
-      const idxWord = headers.indexOf("word");
-      const idxMeaning = headers.indexOf("meaning");
-      const idxSentence = headers.indexOf("sentence");
-      const idxImage = headers.indexOf("image_url");
+      recognition.onerror = (e) => {
+        setStatus(`麥克風未收到聲音 (${e.error})，請確認已允許麥克風權限`);
+      };
 
-      if (idxWord === -1 || idxMeaning === -1) throw new Error("CSV 缺少必要欄位");
+      recognition.onend = () => {
+        micBtn.classList.remove('border-rose-400', 'bg-rose-50', 'text-rose-700');
+        micText.textContent = "開口念單字 / 拼字測驗";
+      };
 
-      const parsed = [];
-      for (let r = 1; r < rows.length; r++) {
-        const cols = rows[r];
-        const word = cols[idxWord] || "";
-        if (!word) continue;
-        parsed.push({
-          Book: idxBook !== -1 && cols[idxBook] ? cols[idxBook] : "Book 1",
-          Unit: idxUnit !== -1 && cols[idxUnit] ? cols[idxUnit] : "Unit 1",
-          Word: word,
-          Meaning: cols[idxMeaning] || "",
-          Sentence: idxSentence !== -1 ? (cols[idxSentence] || "") : "",
-          Image_URL: idxImage !== -1 ? (cols[idxImage] || "") : ""
-        });
-      }
-      return parsed;
+      recognition.start();
     }
 
-    async function syncFromGoogleSheet(url, silent = false) {
-      const badge = document.getElementById("db-status-badge");
-      badge.textContent = "⏳ 正在同步 Google 試算表...";
-      try {
-        // 加入時間戳避免瀏覽器快取舊版 CSV
-        const cacheBusterUrl = url + (url.includes("?") ? "&" : "?") + "_t=" + Date.now();
-        const res = await fetch(cacheBusterUrl);
-        if (!res.ok) throw new Error("連線失敗");
-        const csvText = await res.text();
-        const parsed = parseCSV(csvText);
-        if (parsed.length === 0) throw new Error("試算表內無有效單字");
+    // 切換無螢幕盲測模式
+    function toggleBlindMode() {
+      isBlindMode = !isBlindMode;
+      const btn = document.getElementById('blind-toggle-btn');
+      btn.textContent = isBlindMode ? "🙈 隱藏單字中" : "👁️ 顯示單字";
+      btn.className = isBlindMode
+        ? "absolute top-4 right-4 text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-600 text-white btn-press"
+        : "absolute top-4 right-4 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 btn-press";
+      renderCurrentCard();
+    }
 
-        allWords = parsed;
-        localStorage.setItem(STORAGE_KEYS.CACHED_WORDS, JSON.stringify(parsed));
-        localStorage.setItem(STORAGE_KEYS.SHEET_URL, url);
+    // 渲染目前單字卡片
+    function renderCurrentCard() {
+      const wordEl = document.getElementById('word-text');
+      const maskedEl = document.getElementById('word-masked');
+      const meaningEl = document.getElementById('meaning-text');
+      const badgeEl = document.getElementById('progress-badge');
+      const imgWrap = document.getElementById('word-image-wrap');
+      const imgEl = document.getElementById('word-image');
+      document.getElementById('spelling-letters').innerHTML = '';
 
-        const books = [...new Set(parsed.map(w => w.Book))];
-        badge.textContent = `已同步試算表 (${books.join(", ")} · ${parsed.length}字)`;
-        populateBookAndUnitDropdowns();
-        if (!silent) showToast(`✅ 已從試算表同步 ${parsed.length} 個單字！`);
-      } catch (err) {
-        badge.textContent = `離線快取模式 (${allWords.length}字)`;
-        if (!silent) showToast(`⚠️ 無法連線試算表，目前使用快取資料`);
+      if (filteredWords.length === 0) {
+        wordEl.textContent = "無單字資料";
+        wordEl.classList.remove('hidden');
+        maskedEl.classList.add('hidden');
+        meaningEl.textContent = "請確認 Google 試算表內容";
+        badgeEl.textContent = "0 / 0";
+        imgWrap.classList.add('hidden');
+        return;
+      }
+
+      const item = filteredWords[currentIndex];
+      wordEl.textContent = item.word;
+      meaningEl.textContent = item.meaning || "";
+      badgeEl.textContent = `${currentIndex + 1} / ${filteredWords.length}`;
+
+      if (isBlindMode) {
+        wordEl.classList.add('hidden');
+        maskedEl.classList.remove('hidden');
+      } else {
+        wordEl.classList.remove('hidden');
+        maskedEl.classList.add('hidden');
+      }
+
+      if (item.image && item.image.startsWith('http')) {
+        imgEl.src = item.image;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
       }
     }
 
-    // =========================================================================
-    // 10. 螢幕恆亮 (Wake Lock) & 藍牙硬體按鍵 (Media Session)
-    // =========================================================================
+    function prevWord() {
+      if (filteredWords.length === 0) return;
+      stopAllSpeech();
+      currentIndex = (currentIndex - 1 + filteredWords.length) % filteredWords.length;
+      renderCurrentCard();
+      speakCurrentWord();
+    }
+
+    function nextWord() {
+      if (filteredWords.length === 0) return;
+      stopAllSpeech();
+      currentIndex = (currentIndex + 1) % filteredWords.length;
+      renderCurrentCard();
+      speakCurrentWord();
+    }
+
+    function onUnitChange() {
+      const selected = document.getElementById('unit-select').value;
+      filteredWords = selected === 'ALL'
+        ? [...allWords]
+        : allWords.filter(w => w.unit === selected);
+      currentIndex = 0;
+      renderCurrentCard();
+    }
+
+    function setStatus(msg) {
+      document.getElementById('status-bar').textContent = msg;
+    }
+
+    // 螢幕恆亮控制
     async function requestWakeLock() {
+      const btn = document.getElementById('wakelock-btn');
+      if ('wakeLock' in navigator) {
+        try {
+          await navigator.wakeLock.request('screen');
+          btn.textContent = "☀️ 已恆亮";
+          btn.className = "text-xs font-bold px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 btn-press";
+          setStatus("已開啟螢幕恆亮模式");
+        } catch (e) {
+          setStatus("螢幕恆亮需在操作畫面時啟用");
+        }
+      } else {
+        setStatus("此瀏覽器不支援自動恆亮");
+      }
+    }
+
+    // 解析 CSV 資料
+    function parseCSV(text) {
+      const cleanText = text.replace(/^\uFEFF/, '').trim();
+      const lines = cleanText.split(/\r?\n/).filter(line => line.trim() !== '');
+      if (lines.length === 0) return [];
+
+      const splitRow = (row) => {
+        const cols = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < row.length; i++) {
+          const ch = row[i];
+          if (ch === '"') {
+            if (inQuotes && row[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            cols.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        cols.push(cur.trim());
+        return cols;
+      };
+
+      const rows = lines.map(splitRow);
+      const headers = rows[0].map(h => h.toLowerCase());
+
+      // 自動偵測欄位位置
+      let unitIdx = headers.findIndex(h => h.includes('unit') || h.includes('單元') || h.includes('課'));
+      let wordIdx = headers.findIndex(h => h.includes('word') || h.includes('單字') || h.includes('英文') || h.includes('vocab'));
+      let meanIdx = headers.findIndex(h => h.includes('mean') || h.includes('中文') || h.includes('解釋') || h.includes('翻譯'));
+      let imgIdx  = headers.findIndex(h => h.includes('img') || h.includes('image') || h.includes('圖片') || h.includes('圖'));
+
+      let startRow = 1;
+      if (wordIdx === -1) {
+        // 若第一列不是標題列，預設欄位順序：0=單元, 1=單字, 2=中文, 3=圖片
+        unitIdx = 0;
+        wordIdx = 1;
+        meanIdx = 2;
+        imgIdx = 3;
+        startRow = 0;
+      }
+
+      const result = [];
+      for (let i = startRow; i < rows.length; i++) {
+        const r = rows[i];
+        const word = r[wordIdx] || '';
+        if (!word) continue;
+        result.push({
+          unit: (unitIdx >= 0 && r[unitIdx]) ? r[unitIdx] : '預設單元',
+          word: word,
+          meaning: (meanIdx >= 0 && r[meanIdx]) ? r[meanIdx] : '',
+          image: (imgIdx >= 0 && r[imgIdx]) ? r[imgIdx] : ''
+        });
+      }
+      return result;
+    }
+
+    // 取得 CSV 網址並載入單字
+    function getActiveCsvUrl() {
+      if (DEFAULT_CSV_URL && DEFAULT_CSV_URL.startsWith('http')) {
+        return DEFAULT_CSV_URL;
+      }
+      return localStorage.getItem('envocab_csv_url') || '';
+    }
+
+    function saveCustomCsvUrl() {
+      const val = document.getElementById('csv-input').value.trim();
+      if (!val.startsWith('http')) {
+        alert('請輸入正確的 https:// 開頭試算表 CSV 網址');
+        return;
+      }
+      localStorage.setItem('envocab_csv_url', val);
+      document.getElementById('csv-setup-box').classList.add('hidden');
+      loadVocabularyData();
+    }
+
+    async function loadVocabularyData() {
+      const url = getActiveCsvUrl();
+      if (!url) {
+        document.getElementById('csv-setup-box').classList.remove('hidden');
+        document.getElementById('word-text').textContent = "等待設定";
+        document.getElementById('meaning-text').textContent = "請在上方貼入試算表 CSV 網址";
+        return;
+      }
+
       try {
-        if ("wakeLock" in navigator && !wakeLock) {
-          wakeLock = await navigator.wakeLock.request("screen");
-          wakeLock.addEventListener("release", () => { wakeLock = null; });
-        }
-      } catch (e) {}
-    }
+        setStatus("正在從 Google 試算表載入單字...");
+        const fetchUrl = url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(fetchUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const csvText = await res.text();
+        allWords = parseCSV(csvText);
 
-    function releaseWakeLock() {
-      if (wakeLock) {
-        try { wakeLock.release(); } catch (e) {}
-        wakeLock = null;
-      }
-    }
-
-    function updateMediaSession(item) {
-      if ("mediaSession" in navigator && item) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: `${item.Word} - ${item.Meaning}`,
-          artist: `${item.Book} · ${item.Unit}`,
-          album: "無螢幕語音單字教練"
+        // 建立單元下拉選單
+        const units = [...new Set(allWords.map(w => w.unit))];
+        const selectEl = document.getElementById('unit-select');
+        selectEl.innerHTML = `<option value="ALL">全部單元 (${allWords.length} 字)</option>`;
+        units.forEach(u => {
+          const count = allWords.filter(w => w.unit === u).length;
+          const opt = document.createElement('option');
+          opt.value = u;
+          opt.textContent = `${u} (${count} 字)`;
+          selectEl.appendChild(opt);
         });
-        navigator.mediaSession.setActionHandler("play", () => startPlayback());
-        navigator.mediaSession.setActionHandler("pause", () => pausePlayback());
-        navigator.mediaSession.setActionHandler("previoustrack", () => replayCurrentWord());
-        navigator.mediaSession.setActionHandler("nexttrack", () => skipToNextWord());
+
+        filteredWords = [...allWords];
+        currentIndex = 0;
+        renderCurrentCard();
+        setStatus(`已載入 ${allWords.length} 個單字，點擊「念單字」開始！`);
+      } catch (err) {
+        document.getElementById('csv-setup-box').classList.remove('hidden');
+        setStatus("載入失敗，請確認試算表已「發布到網路」為 CSV 格式");
       }
     }
 
-    // =========================================================================
-    // 11. 工具函式與啟動綁定
-    // =========================================================================
-    function shuffleArray(arr) {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
+    // 初始化
+    updateEngineButtonUI();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const banner = document.getElementById("toast-banner");
-      document.getElementById("toast-message").textContent = msg;
-      banner.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 3500);
-    }
-    window.hideToast = () => document.getElementById("toast-banner").classList.add("hidden");
-
-    window.addEventListener("DOMContentLoaded", () => {
-      loadMissedWords();
-
-      // 先載入本機快取或備援資料，確保畫面瞬間可用
-      try {
-        const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.CACHED_WORDS) || "null");
-        allWords = (Array.isArray(cached) && cached.length > 0) ? cached : FALLBACK_DATA;
-      } catch (e) {
-        allWords = FALLBACK_DATA;
-      }
-      populateBookAndUnitDropdowns();
-
-      // 自動從你發布的 Google 試算表同步最新單字
-      const activeSheetUrl = localStorage.getItem(STORAGE_KEYS.SHEET_URL) || DEFAULT_SHEET_CSV_URL;
-      document.getElementById("input-sheet-url").value = activeSheetUrl;
-      syncFromGoogleSheet(activeSheetUrl, true);
-
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.getVoices();
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-      }
-
-      document.getElementById("select-book").addEventListener("change", populateUnitDropdown);
-      document.getElementById("select-unit").addEventListener("change", buildActiveQueue);
-      document.getElementById("chk-shuffle").addEventListener("change", buildActiveQueue);
-      document.getElementById("select-rate").addEventListener("change", (e) => { speechRate = parseFloat(e.target.value); });
-
-      // 模式切換
-      document.querySelectorAll(".mode-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".mode-tab").forEach(b => {
-            b.classList.remove("bg-indigo-600", "text-white", "shadow-md");
-            b.classList.add("text-slate-300");
-          });
-          btn.classList.add("bg-indigo-600", "text-white", "shadow-md");
-          btn.classList.remove("text-slate-300");
-
-          currentMode = btn.dataset.mode;
-          document.getElementById("recall-settings-bar").classList.toggle("hidden", currentMode !== "recall");
-          document.getElementById("hide-answer-bar").classList.toggle("hidden", currentMode === "listen");
-
-          if (isPlaying) replayCurrentWord();
-          else renderCurrentCard(activeQueue[currentIndex], false);
-        });
-      });
-
-      // 搶答秒數
-      document.querySelectorAll(".sec-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".sec-btn").forEach(b => {
-            b.classList.remove("bg-cyan-600", "text-white", "border-cyan-400");
-            b.classList.add("bg-slate-900", "text-slate-300", "border-slate-700");
-          });
-          btn.classList.add("bg-cyan-600", "text-white", "border-cyan-400");
-          btn.classList.remove("bg-slate-900", "text-slate-300", "border-slate-700");
-          recallSeconds = parseInt(btn.dataset.sec, 10);
-        });
-      });
-
-      // 播放按鈕群
-      document.getElementById("btn-play-pause").addEventListener("click", () => isPlaying ? pausePlayback() : startPlayback());
-      document.getElementById("btn-prev").addEventListener("click", skipToPrevWord);
-      document.getElementById("btn-replay").addEventListener("click", replayCurrentWord);
-      document.getElementById("btn-next").addEventListener("click", skipToNextWord);
-      document.getElementById("btn-quick-sync").addEventListener("click", () => {
-        const url = localStorage.getItem(STORAGE_KEYS.SHEET_URL) || DEFAULT_SHEET_CSV_URL;
-        syncFromGoogleSheet(url, false);
-      });
-
-      // 標記不熟
-      document.getElementById("btn-toggle-missed").addEventListener("click", () => {
-        if (activeQueue[currentIndex]) {
-          markWordAsMissed(activeQueue[currentIndex], false);
-          showToast(missedSet.has(getWordKey(activeQueue[currentIndex])) ? "⭐ 已加入不熟單字本" : "已從不熟單字本移除");
-        }
-      });
-
-      // 單字清單展開
-      document.getElementById("btn-toggle-list").addEventListener("click", () => {
-        const panel = document.getElementById("word-list-panel");
-        const isHidden = panel.classList.toggle("hidden");
-        document.getElementById("list-arrow").textContent = isHidden ? "▼ 展開" : "▲ 收合";
-      });
-
-      // 黑屏模式
-      const blackoutOverlay = document.getElementById("blackout-overlay");
-      document.getElementById("btn-blackout").addEventListener("click", () => {
-        blackoutOverlay.classList.remove("hidden");
-        if (!isPlaying) startPlayback();
-      });
-      let lastTapTime = 0;
-      blackoutOverlay.addEventListener("click", () => {
-        const now = Date.now();
-        if (now - lastTapTime < 400) blackoutOverlay.classList.add("hidden");
-        lastTapTime = now;
-      });
-
-      // 設定視窗
-      const settingsModal = document.getElementById("settings-modal");
-      document.getElementById("btn-open-settings").addEventListener("click", () => {
-        updateMissedCounterUI();
-        settingsModal.classList.remove("hidden");
-      });
-      document.getElementById("btn-close-settings").addEventListener("click", () => settingsModal.classList.add("hidden"));
-      document.getElementById("btn-sync-sheet").addEventListener("click", () => {
-        const url = document.getElementById("input-sheet-url").value.trim();
-        if (url) {
-          syncFromGoogleSheet(url, false);
-          settingsModal.classList.add("hidden");
-        }
-      });
-      document.getElementById("btn-reset-url").addEventListener("click", () => {
-        document.getElementById("input-sheet-url").value = DEFAULT_SHEET_CSV_URL;
-        syncFromGoogleSheet(DEFAULT_SHEET_CSV_URL, false);
-      });
-      document.getElementById("btn-clear-missed").addEventListener("click", () => {
-        missedSet.clear();
-        saveMissedWords();
-        populateUnitDropdown();
-        showToast("已清空不熟單字紀錄");
-      });
-    });
+    loadVocabularyData();
   </script>
 </body>
 </html>
